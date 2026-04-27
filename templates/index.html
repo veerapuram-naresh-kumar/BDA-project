@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Price Predictor | Netra AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="gold-text">AURA</span> Predict
+            </div>
+            <p class="subtitle">Advanced Big Data Analytics & Machine Learning</p>
+        </header>
+
+        <main class="glass-panel">
+            <div class="left-section">
+                <h1>Predict the Future of <span class="gold-text">Gold</span></h1>
+                <p>Enter the current macroeconomic indicators to get a high-accuracy prediction of Gold (GLD) prices using our Random Forest algorithm.</p>
+                
+                <form id="predictionForm">
+                    <div class="input-group">
+                        <label for="spx">S&P 500 Index (SPX)</label>
+                        <input type="number" id="spx" name="spx" step="0.01" value="2500.50" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="uso">US Oil Fund (USO)</label>
+                        <input type="number" id="uso" name="uso" step="0.01" value="50.25" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="slv">Silver Price (SLV)</label>
+                        <input type="number" id="slv" name="slv" step="0.01" value="16.50" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="eur_usd">EUR/USD Exchange Rate</label>
+                        <input type="number" id="eur_usd" name="eur_usd" step="0.0001" value="1.1500" required>
+                    </div>
+
+                    <button type="submit" class="glow-button">Generate Prediction</button>
+                </form>
+            </div>
+
+            <div class="right-section">
+                <div class="result-card hidden" id="resultCard">
+                    <h3>Predicted GLD Price</h3>
+                    <div class="price-display">
+                        <span class="currency">$</span>
+                        <span class="amount" id="predictedPrice">--.--</span>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <span class="label">Algorithm</span>
+                            <span class="value">Random Forest</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">R² Score</span>
+                            <span class="value">98.8%</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <p class="chart-title">Confidence Metric: <span class="gold-text">High</span></p>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 98.8%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="loading hidden" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p>Analyzing Market Data...</p>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p>Awaiting inputs for prediction...</p>
+                </div>
+            </div>
+        </main>
+
+        <section class="dashboard-panel">
+            <h2>Market Forecast Dashboard</h2>
+            <p class="subtitle">Historical Actuals vs Random Forest Predictions (Last 100 Days)</p>
+            <div class="chart-wrapper">
+                <canvas id="historicalChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
